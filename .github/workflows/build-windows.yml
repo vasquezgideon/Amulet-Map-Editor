@@ -60,18 +60,9 @@ jobs:
       with:
         nsis-version: '3.11'
 
-   
     - name: Windows - Create Installer
       run: |
         makensis -DVERSION=dev -DARCH=${{ matrix.cfg.architecture }} installer/windows.nsi
-
-
-    - name: Publish to PyPi
-      env:
-        TWINE_USERNAME: ${{ secrets.PYPI_USERNAME }}
-        TWINE_PASSWORD: ${{ secrets.AMULET_MAP_EDITOR_PYPI_PASSWORD }}
-      run: |
-        twine upload dist/amulet[_-]map[_-]editor*.tar.gz --skip-existing
 
     - name: Upload Release Asset
       uses: actions/upload-artifact@v6
